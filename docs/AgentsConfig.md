@@ -9,6 +9,9 @@ Name | Type | Description | Notes
 **var_model_config** | [**ModelConfig**](ModelConfig.md) | 字段 modelConfig / model config field。 |
 **support_attachment_ext** | [**List[AttachmentExtension]**](AttachmentExtension.md) | 字段 supportAttachmentExt / support attachment ext field。 |
 **max_attachment_count** | **int** | 字段 maxAttachmentCount / max attachment count field。 |
+**conversation_schedule** | [**ConversationScheduleConfig**](ConversationScheduleConfig.md) | 字段 conversationSchedule / conversation schedule field。 | [optional]
+**speech** | [**AgentsSpeechConfig**](AgentsSpeechConfig.md) | 字段 speech / speech field。 | [optional]
+**asr_config_id** | **int** | 字段 asrConfigId / asr config id field。 | [optional]
 **goal** | [**AgentGoalConfig**](AgentGoalConfig.md) | 字段 goal / goal field。 | [optional]
 
 ## Example

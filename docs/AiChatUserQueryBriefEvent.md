@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **query** | **str** | 用户问题 / user query。 |
 **attachments** | [**List[MediaAttachment]**](MediaAttachment.md) | 字段 attachments / attachments field。 | [optional]
 **execution_type** | **str** | 字段 executionType / execution type field。 | [optional]
+**created_time** | **datetime** | 创建时间 / creation time。 | [optional]
 
 ## Example
 

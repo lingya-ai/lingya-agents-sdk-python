@@ -6,11 +6,12 @@ ConversationUserMessage 的公开协议结构。 / Public contract for conversat
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**text** | **str** | 字段 text / text field。 |
+**text** | **str** | 字段 contentMd5 / content md5 field。 |
 **multimodal_attachments** | [**List[MultimodalMediaAttachment]**](MultimodalMediaAttachment.md) | 字段 multimodalAttachments / multimodal attachments field。 | [optional]
 **attachments** | [**List[MediaAttachment]**](MediaAttachment.md) | 字段 attachments / attachments field。 | [optional]
 **execution_type** | **str** | 字段 executionType / execution type field。 |
 **type** | **str** | 类型判别值 / type discriminator。 |
+**reference_conversations** | [**List[ConversationReference]**](ConversationReference.md) | 字段 referenceConversations / reference conversations field。 | [optional]
 **metadata** | **Dict[str, object]** | 消息来源定义的动态 JSON 元数据。 / Dynamic JSON metadata defined by the message source. |
 
 ## Example

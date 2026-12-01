@@ -18,6 +18,7 @@ from lingya_agents_sdk.models.agent_goal import AgentGoal
 from lingya_agents_sdk.models.agent_goal_history import AgentGoalHistory
 from lingya_agents_sdk.models.agent_goal_ref_input import AgentGoalRefInput
 from lingya_agents_sdk.models.agent_goal_view import AgentGoalView
+from lingya_agents_sdk.models.agent_queue_action_input import AgentQueueActionInput
 from lingya_agents_sdk.models.agents_config import AgentsConfig
 from lingya_agents_sdk.models.ai_chat_brief_event_list import AiChatBriefEventList
 from lingya_agents_sdk.models.ai_chat_events_batch import AiChatEventsBatch
@@ -27,15 +28,18 @@ from lingya_agents_sdk.models.ai_chat_stream_input import AiChatStreamInput
 from lingya_agents_sdk.models.ai_chat_submission import AiChatSubmission
 from lingya_agents_sdk.models.async_task import AsyncTask
 from lingya_agents_sdk.models.async_task_page import AsyncTaskPage
+from lingya_agents_sdk.models.cancel_conversation_schedule_input import CancelConversationScheduleInput
 from lingya_agents_sdk.models.chat_stream_probe_event import ChatStreamProbeEvent
 from lingya_agents_sdk.models.chat_stream_probe_input import ChatStreamProbeInput
 from lingya_agents_sdk.models.citation_metadata import CitationMetadata
 from lingya_agents_sdk.models.citation_metadata_list import CitationMetadataList
+from lingya_agents_sdk.models.collaboration_child_conversation import CollaborationChildConversation
 from lingya_agents_sdk.models.confirm_upload_input import ConfirmUploadInput
 from lingya_agents_sdk.models.conversation_activity_batch_input import ConversationActivityBatchInput
 from lingya_agents_sdk.models.conversation_activity_list import ConversationActivityList
 from lingya_agents_sdk.models.conversation_config import ConversationConfig
 from lingya_agents_sdk.models.conversation_context_usage import ConversationContextUsage
+from lingya_agents_sdk.models.conversation_execution_state import ConversationExecutionState
 from lingya_agents_sdk.models.conversation_group import ConversationGroup
 from lingya_agents_sdk.models.conversation_group_deleted import ConversationGroupDeleted
 from lingya_agents_sdk.models.conversation_group_list import ConversationGroupList
@@ -47,6 +51,10 @@ from lingya_agents_sdk.models.conversation_message_sync import ConversationMessa
 from lingya_agents_sdk.models.conversation_metadata import ConversationMetadata
 from lingya_agents_sdk.models.conversation_read_receipt import ConversationReadReceipt
 from lingya_agents_sdk.models.conversation_read_receipt_input import ConversationReadReceiptInput
+from lingya_agents_sdk.models.conversation_reference_candidate_list import ConversationReferenceCandidateList
+from lingya_agents_sdk.models.conversation_schedule import ConversationSchedule
+from lingya_agents_sdk.models.conversation_schedule_fire_page import ConversationScheduleFirePage
+from lingya_agents_sdk.models.conversation_schedule_page import ConversationSchedulePage
 from lingya_agents_sdk.models.conversation_stats import ConversationStats
 from lingya_agents_sdk.models.conversation_status_input import ConversationStatusInput
 from lingya_agents_sdk.models.conversation_summary import ConversationSummary
@@ -60,10 +68,15 @@ from lingya_agents_sdk.models.generate_pre_signed_url_input import GeneratePreSi
 from lingya_agents_sdk.models.generate_pre_signed_url_output import GeneratePreSignedUrlOutput
 from lingya_agents_sdk.models.open_api_token import OpenApiToken
 from lingya_agents_sdk.models.operation_result import OperationResult
+from lingya_agents_sdk.models.pause_conversation_schedule_input import PauseConversationScheduleInput
 from lingya_agents_sdk.models.plan_approval_input import PlanApprovalInput
+from lingya_agents_sdk.models.plan_approval_result import PlanApprovalResult
 from lingya_agents_sdk.models.plan_status import PlanStatus
 from lingya_agents_sdk.models.pre_signed_read_url import PreSignedReadUrl
+from lingya_agents_sdk.models.resume_conversation_schedule_input import ResumeConversationScheduleInput
 from lingya_agents_sdk.models.returned_reference import ReturnedReference
+from lingya_agents_sdk.models.speech_transcription import SpeechTranscription
+from lingya_agents_sdk.models.speech_transcription_input import SpeechTranscriptionInput
 from lingya_agents_sdk.models.sql_chart_dataset import SqlChartDataset
 from lingya_agents_sdk.models.sql_query_result_page import SqlQueryResultPage
 from lingya_agents_sdk.models.subagent_task import SubagentTask
@@ -71,9 +84,11 @@ from lingya_agents_sdk.models.subagent_task_page import SubagentTaskPage
 from lingya_agents_sdk.models.subagent_task_result import SubagentTaskResult
 from lingya_agents_sdk.models.subagent_task_sync import SubagentTaskSync
 from lingya_agents_sdk.models.update_conversation_group_input import UpdateConversationGroupInput
+from lingya_agents_sdk.models.update_conversation_schedule_input import UpdateConversationScheduleInput
 from lingya_agents_sdk.models.user_input_answer_input import UserInputAnswerInput
 from lingya_agents_sdk.models.user_input_status import UserInputStatus
 from lingya_agents_sdk.models.workspace_artifact_list import WorkspaceArtifactList
+from lingya_agents_sdk.models.workspace_file_version_page import WorkspaceFileVersionPage
 from lingya_agents_sdk.subscription import AsyncChatSubscription as ChatSubscription
 
 
@@ -257,10 +272,12 @@ class AsyncChatApi:
             契约定义的强类型响应。 / The typed response defined by the contract.
         """
         suffix = f"/conversations/{quote(str(conversation_id), safe='')}/compact"
-        query: list[QueryParameter] = []
+        query_params: list[QueryParameter] = []
         if force is not None:
-            query.append(QueryParameter("force", _query_text(force)))
-        return await self._client.with_request_options(request_options)._request_status("POST", suffix, None, query)
+            query_params.append(QueryParameter("force", _query_text(force)))
+        return await self._client.with_request_options(request_options)._request_status(
+            "POST", suffix, None, query_params
+        )
 
     async def get_goal(
         self,
@@ -321,13 +338,13 @@ class AsyncChatApi:
             契约定义的强类型响应。 / The typed response defined by the contract.
         """
         suffix = f"/conversations/{quote(str(conversation_id), safe='')}/goal/history"
-        query: list[QueryParameter] = []
+        query_params: list[QueryParameter] = []
         if page is not None:
-            query.append(QueryParameter("page", _query_text(page)))
+            query_params.append(QueryParameter("page", _query_text(page)))
         if size is not None:
-            query.append(QueryParameter("size", _query_text(size)))
+            query_params.append(QueryParameter("size", _query_text(size)))
         return await self._client.with_request_options(request_options)._request_model(
-            "GET", suffix, AgentGoalHistory, None, query
+            "GET", suffix, AgentGoalHistory, None, query_params
         )
 
     async def pause_goal(
@@ -391,6 +408,25 @@ class AsyncChatApi:
         suffix = f"/conversations/{quote(str(conversation_id), safe='')}/goal/clear"
         return await self._client.with_request_options(request_options)._request_model(
             "POST", suffix, AgentGoal, input, ()
+        )
+
+    async def transcribe_speech(
+        self,
+        input: SpeechTranscriptionInput,
+        *,
+        request_options: RequestOptions | None = None,
+    ) -> SpeechTranscription:
+        """转写已上传音频 / Transcribe an uploaded audio file
+
+        Args:
+            input: 转写已上传音频 / Transcribe an uploaded audio file 的强类型请求体。 / Typed request body for transcribeSpeech.
+
+        Returns:
+            契约定义的强类型响应。 / The typed response defined by the contract.
+        """
+        suffix = "/speech/transcriptions"
+        return await self._client.with_request_options(request_options)._request_model(
+            "POST", suffix, SpeechTranscription, input, ()
         )
 
     def subscribe_chat_events(
@@ -473,6 +509,7 @@ class AsyncConversationsApi:
         keyword: str | None = None,
         group_filter: Literal["ALL", "UNGROUPED", "GROUP"] | None = "ALL",
         group_id: int | None = None,
+        pinned: bool | None = None,
         *,
         request_options: RequestOptions | None = None,
     ) -> ConversationSummaryList:
@@ -485,26 +522,29 @@ class AsyncConversationsApi:
             keyword: 标题或正文检索关键字。 / Title or content search keyword.
             group_filter: 字段 groupFilter / group filter field。
             group_id: groupFilter 为 GROUP 时必填。 / Required when groupFilter is GROUP.
+            pinned: 置顶筛选；为空表示不筛选。 / Pinned filter; empty means no filter.
 
         Returns:
             契约定义的强类型响应。 / The typed response defined by the contract.
         """
         suffix = "/conversations"
-        query: list[QueryParameter] = []
+        query_params: list[QueryParameter] = []
         if current is not None:
-            query.append(QueryParameter("current", _query_text(current)))
+            query_params.append(QueryParameter("current", _query_text(current)))
         if size is not None:
-            query.append(QueryParameter("size", _query_text(size)))
+            query_params.append(QueryParameter("size", _query_text(size)))
         if status is not None:
-            query.append(QueryParameter("status", _query_text(status)))
+            query_params.append(QueryParameter("status", _query_text(status)))
         if keyword is not None:
-            query.append(QueryParameter("keyword", _query_text(keyword)))
+            query_params.append(QueryParameter("keyword", _query_text(keyword)))
         if group_filter is not None:
-            query.append(QueryParameter("groupFilter", _query_text(group_filter)))
+            query_params.append(QueryParameter("groupFilter", _query_text(group_filter)))
         if group_id is not None:
-            query.append(QueryParameter("groupId", _query_text(group_id)))
+            query_params.append(QueryParameter("groupId", _query_text(group_id)))
+        if pinned is not None:
+            query_params.append(QueryParameter("pinned", _query_text(pinned)))
         return await self._client.with_request_options(request_options)._request_model(
-            "GET", suffix, ConversationSummaryList, None, query
+            "GET", suffix, ConversationSummaryList, None, query_params
         )
 
     async def list_active_conversations(
@@ -754,6 +794,238 @@ class AsyncConversationsApi:
             "PATCH", suffix, ConversationMetadata, input, ()
         )
 
+    async def list_conversation_schedules(
+        self,
+        conversation_id: str,
+        page: int | None = 0,
+        size: int | None = 20,
+        include_terminal: bool | None = False,
+        *,
+        request_options: RequestOptions | None = None,
+    ) -> ConversationSchedulePage:
+        """查询会话日程 / List conversation schedules
+
+        Args:
+            conversation_id: 会话 ID；必须属于当前外部用户。 / Conversation ID owned by the current external user.
+            page: 分页信息 / page metadata。
+            size: 单页记录数。 / Number of records per page.
+            include_terminal: 字段 includeTerminal / include terminal field。
+
+        Returns:
+            契约定义的强类型响应。 / The typed response defined by the contract.
+        """
+        suffix = f"/conversations/{quote(str(conversation_id), safe='')}/schedules"
+        query_params: list[QueryParameter] = []
+        if page is not None:
+            query_params.append(QueryParameter("page", _query_text(page)))
+        if size is not None:
+            query_params.append(QueryParameter("size", _query_text(size)))
+        if include_terminal is not None:
+            query_params.append(QueryParameter("includeTerminal", _query_text(include_terminal)))
+        return await self._client.with_request_options(request_options)._request_model(
+            "GET", suffix, ConversationSchedulePage, None, query_params
+        )
+
+    async def get_conversation_schedule(
+        self,
+        conversation_id: str,
+        schedule_uk: str,
+        *,
+        request_options: RequestOptions | None = None,
+    ) -> ConversationSchedule:
+        """读取日程详情 / Get a conversation schedule
+
+        Args:
+            conversation_id: 会话 ID；必须属于当前外部用户。 / Conversation ID owned by the current external user.
+            schedule_uk: 字段 scheduleUk / schedule uk field。
+
+        Returns:
+            契约定义的强类型响应。 / The typed response defined by the contract.
+        """
+        suffix = f"/conversations/{quote(str(conversation_id), safe='')}/schedules/{quote(str(schedule_uk), safe='')}"
+        return await self._client.with_request_options(request_options)._request_model(
+            "GET", suffix, ConversationSchedule, None, ()
+        )
+
+    async def update_conversation_schedule(
+        self,
+        conversation_id: str,
+        schedule_uk: str,
+        input: UpdateConversationScheduleInput,
+        *,
+        request_options: RequestOptions | None = None,
+    ) -> ConversationSchedule:
+        """编辑日程 / Update a conversation schedule
+
+        Args:
+            conversation_id: 会话 ID；必须属于当前外部用户。 / Conversation ID owned by the current external user.
+            schedule_uk: 字段 scheduleUk / schedule uk field。
+            input: 编辑日程 / Update a conversation schedule 的强类型请求体。 / Typed request body for updateConversationSchedule.
+
+        Returns:
+            契约定义的强类型响应。 / The typed response defined by the contract.
+        """
+        suffix = f"/conversations/{quote(str(conversation_id), safe='')}/schedules/{quote(str(schedule_uk), safe='')}"
+        return await self._client.with_request_options(request_options)._request_model(
+            "PATCH", suffix, ConversationSchedule, input, ()
+        )
+
+    async def list_conversation_schedule_fires(
+        self,
+        conversation_id: str,
+        schedule_uk: str,
+        page: int | None = 0,
+        size: int | None = 20,
+        *,
+        request_options: RequestOptions | None = None,
+    ) -> ConversationScheduleFirePage:
+        """查询日程触发记录 / List schedule fire history
+
+        Args:
+            conversation_id: 会话 ID；必须属于当前外部用户。 / Conversation ID owned by the current external user.
+            schedule_uk: 字段 scheduleUk / schedule uk field。
+            page: 分页信息 / page metadata。
+            size: 单页记录数。 / Number of records per page.
+
+        Returns:
+            契约定义的强类型响应。 / The typed response defined by the contract.
+        """
+        suffix = (
+            f"/conversations/{quote(str(conversation_id), safe='')}/schedules/{quote(str(schedule_uk), safe='')}/fires"
+        )
+        query_params: list[QueryParameter] = []
+        if page is not None:
+            query_params.append(QueryParameter("page", _query_text(page)))
+        if size is not None:
+            query_params.append(QueryParameter("size", _query_text(size)))
+        return await self._client.with_request_options(request_options)._request_model(
+            "GET", suffix, ConversationScheduleFirePage, None, query_params
+        )
+
+    async def pause_conversation_schedule(
+        self,
+        conversation_id: str,
+        schedule_uk: str,
+        input: PauseConversationScheduleInput,
+        *,
+        request_options: RequestOptions | None = None,
+    ) -> ConversationSchedule:
+        """暂停日程 / Pause a conversation schedule
+
+        Args:
+            conversation_id: 会话 ID；必须属于当前外部用户。 / Conversation ID owned by the current external user.
+            schedule_uk: 字段 scheduleUk / schedule uk field。
+            input: 暂停日程 / Pause a conversation schedule 的强类型请求体。 / Typed request body for pauseConversationSchedule.
+
+        Returns:
+            契约定义的强类型响应。 / The typed response defined by the contract.
+        """
+        suffix = (
+            f"/conversations/{quote(str(conversation_id), safe='')}/schedules/{quote(str(schedule_uk), safe='')}/pause"
+        )
+        return await self._client.with_request_options(request_options)._request_model(
+            "POST", suffix, ConversationSchedule, input, ()
+        )
+
+    async def resume_conversation_schedule(
+        self,
+        conversation_id: str,
+        schedule_uk: str,
+        input: ResumeConversationScheduleInput,
+        *,
+        request_options: RequestOptions | None = None,
+    ) -> ConversationSchedule:
+        """恢复日程 / Resume a conversation schedule
+
+        Args:
+            conversation_id: 会话 ID；必须属于当前外部用户。 / Conversation ID owned by the current external user.
+            schedule_uk: 字段 scheduleUk / schedule uk field。
+            input: 恢复日程 / Resume a conversation schedule 的强类型请求体。 / Typed request body for resumeConversationSchedule.
+
+        Returns:
+            契约定义的强类型响应。 / The typed response defined by the contract.
+        """
+        suffix = (
+            f"/conversations/{quote(str(conversation_id), safe='')}/schedules/{quote(str(schedule_uk), safe='')}/resume"
+        )
+        return await self._client.with_request_options(request_options)._request_model(
+            "POST", suffix, ConversationSchedule, input, ()
+        )
+
+    async def cancel_conversation_schedule(
+        self,
+        conversation_id: str,
+        schedule_uk: str,
+        input: CancelConversationScheduleInput,
+        *,
+        request_options: RequestOptions | None = None,
+    ) -> ConversationSchedule:
+        """取消日程 / Cancel a conversation schedule
+
+        Args:
+            conversation_id: 会话 ID；必须属于当前外部用户。 / Conversation ID owned by the current external user.
+            schedule_uk: 字段 scheduleUk / schedule uk field。
+            input: 取消日程 / Cancel a conversation schedule 的强类型请求体。 / Typed request body for cancelConversationSchedule.
+
+        Returns:
+            契约定义的强类型响应。 / The typed response defined by the contract.
+        """
+        suffix = (
+            f"/conversations/{quote(str(conversation_id), safe='')}/schedules/{quote(str(schedule_uk), safe='')}/cancel"
+        )
+        return await self._client.with_request_options(request_options)._request_model(
+            "POST", suffix, ConversationSchedule, input, ()
+        )
+
+    async def list_conversation_reference_candidates(
+        self,
+        current_conversation_id: str | None = None,
+        query: str | None = None,
+        limit: int | None = 20,
+        *,
+        request_options: RequestOptions | None = None,
+    ) -> ConversationReferenceCandidateList:
+        """查询可引用会话 / List referenceable conversations
+
+        Args:
+            current_conversation_id: 字段 currentConversationId / current conversation id field。
+            query: 用户问题 / user query。
+            limit: 字段 limit / limit field。
+
+        Returns:
+            契约定义的强类型响应。 / The typed response defined by the contract.
+        """
+        suffix = "/conversation-reference-candidates"
+        query_params: list[QueryParameter] = []
+        if current_conversation_id is not None:
+            query_params.append(QueryParameter("currentConversationId", _query_text(current_conversation_id)))
+        if query is not None:
+            query_params.append(QueryParameter("query", _query_text(query)))
+        if limit is not None:
+            query_params.append(QueryParameter("limit", _query_text(limit)))
+        return await self._client.with_request_options(request_options)._request_model(
+            "GET", suffix, ConversationReferenceCandidateList, None, query_params
+        )
+
+    async def get_conversation_execution(
+        self,
+        conversation_id: str,
+        *,
+        request_options: RequestOptions | None = None,
+    ) -> ConversationExecutionState:
+        """读取执行状态 / Get conversation execution state
+
+        Args:
+            conversation_id: 会话 ID；必须属于当前外部用户。 / Conversation ID owned by the current external user.
+
+        Returns:
+            契约定义的强类型响应。 / The typed response defined by the contract.
+        """
+        suffix = f"/conversations/{quote(str(conversation_id), safe='')}/execution"
+        return await self._client.with_request_options(request_options)._request_model(
+            "GET", suffix, ConversationExecutionState, None, ()
+        )
+
 
 class AsyncSqlApi:
     """sql 分组的 channel 绑定接口。 / Channel-bound sql operations."""
@@ -784,13 +1056,13 @@ class AsyncSqlApi:
         suffix = (
             f"/conversations/{quote(str(conversation_id), safe='')}/sql-query-results/{quote(str(result_id), safe='')}"
         )
-        query: list[QueryParameter] = []
+        query_params: list[QueryParameter] = []
         if current is not None:
-            query.append(QueryParameter("current", _query_text(current)))
+            query_params.append(QueryParameter("current", _query_text(current)))
         if size is not None:
-            query.append(QueryParameter("size", _query_text(size)))
+            query_params.append(QueryParameter("size", _query_text(size)))
         return await self._client.with_request_options(request_options)._request_model(
-            "GET", suffix, SqlQueryResultPage, None, query
+            "GET", suffix, SqlQueryResultPage, None, query_params
         )
 
     async def get_sql_query_chart_data(
@@ -835,9 +1107,11 @@ class AsyncSqlApi:
             契约定义的强类型响应。 / The typed response defined by the contract.
         """
         suffix = f"/conversations/{quote(str(conversation_id), safe='')}/sql-query-results/{quote(str(result_id), safe='')}/export"
-        query: list[QueryParameter] = []
-        query.append(QueryParameter("format", _query_text(format)))
-        return await self._client.with_request_options(request_options)._request_bytes("GET", suffix, query, accept)
+        query_params: list[QueryParameter] = []
+        query_params.append(QueryParameter("format", _query_text(format)))
+        return await self._client.with_request_options(request_options)._request_bytes(
+            "GET", suffix, query_params, accept
+        )
 
     async def export_sql_query_result_with_metadata(
         self,
@@ -860,9 +1134,9 @@ class AsyncSqlApi:
             契约定义的强类型响应。 / The typed response defined by the contract.
         """
         suffix = f"/conversations/{quote(str(conversation_id), safe='')}/sql-query-results/{quote(str(result_id), safe='')}/export"
-        query: list[QueryParameter] = []
-        query.append(QueryParameter("format", _query_text(format)))
-        return await self._client.with_request_options(request_options)._download("GET", suffix, query, accept)
+        query_params: list[QueryParameter] = []
+        query_params.append(QueryParameter("format", _query_text(format)))
+        return await self._client.with_request_options(request_options)._download("GET", suffix, query_params, accept)
 
 
 class AsyncMessagesApi:
@@ -898,21 +1172,21 @@ class AsyncMessagesApi:
             契约定义的强类型响应。 / The typed response defined by the contract.
         """
         suffix = f"/conversations/{quote(str(conversation_id), safe='')}/messages"
-        query: list[QueryParameter] = []
+        query_params: list[QueryParameter] = []
         if current is not None:
-            query.append(QueryParameter("current", _query_text(current)))
+            query_params.append(QueryParameter("current", _query_text(current)))
         if size is not None:
-            query.append(QueryParameter("size", _query_text(size)))
+            query_params.append(QueryParameter("size", _query_text(size)))
         if order_by is not None:
-            query.extend(QueryParameter("orderBy", str(value)) for value in order_by)
+            query_params.extend(QueryParameter("orderBy", str(value)) for value in order_by)
         if order_direction is not None:
-            query.append(QueryParameter("orderDirection", _query_text(order_direction)))
+            query_params.append(QueryParameter("orderDirection", _query_text(order_direction)))
         if order_null_handling is not None:
-            query.append(QueryParameter("orderNullHandling", _query_text(order_null_handling)))
+            query_params.append(QueryParameter("orderNullHandling", _query_text(order_null_handling)))
         if keyword is not None:
-            query.append(QueryParameter("keyword", _query_text(keyword)))
+            query_params.append(QueryParameter("keyword", _query_text(keyword)))
         return await self._client.with_request_options(request_options)._request_model(
-            "GET", suffix, ConversationMessagePage, None, query
+            "GET", suffix, ConversationMessagePage, None, query_params
         )
 
     async def get_conversation_message(
@@ -965,23 +1239,23 @@ class AsyncMessagesApi:
             契约定义的强类型响应。 / The typed response defined by the contract.
         """
         suffix = f"/conversations/{quote(str(conversation_id), safe='')}/async-tasks"
-        query: list[QueryParameter] = []
+        query_params: list[QueryParameter] = []
         if current is not None:
-            query.append(QueryParameter("current", _query_text(current)))
+            query_params.append(QueryParameter("current", _query_text(current)))
         if size is not None:
-            query.append(QueryParameter("size", _query_text(size)))
+            query_params.append(QueryParameter("size", _query_text(size)))
         if order_by is not None:
-            query.extend(QueryParameter("orderBy", str(value)) for value in order_by)
+            query_params.extend(QueryParameter("orderBy", str(value)) for value in order_by)
         if order_direction is not None:
-            query.append(QueryParameter("orderDirection", _query_text(order_direction)))
+            query_params.append(QueryParameter("orderDirection", _query_text(order_direction)))
         if order_null_handling is not None:
-            query.append(QueryParameter("orderNullHandling", _query_text(order_null_handling)))
+            query_params.append(QueryParameter("orderNullHandling", _query_text(order_null_handling)))
         if keyword is not None:
-            query.append(QueryParameter("keyword", _query_text(keyword)))
+            query_params.append(QueryParameter("keyword", _query_text(keyword)))
         if status is not None:
-            query.extend(QueryParameter("status", str(value)) for value in status)
+            query_params.extend(QueryParameter("status", str(value)) for value in status)
         return await self._client.with_request_options(request_options)._request_model(
-            "GET", suffix, AsyncTaskPage, None, query
+            "GET", suffix, AsyncTaskPage, None, query_params
         )
 
     async def sync_conversation_async_tasks(
@@ -1003,13 +1277,13 @@ class AsyncMessagesApi:
             契约定义的强类型响应。 / The typed response defined by the contract.
         """
         suffix = f"/conversations/{quote(str(conversation_id), safe='')}/async-tasks/sync"
-        query: list[QueryParameter] = []
+        query_params: list[QueryParameter] = []
         if after_message_id is not None:
-            query.append(QueryParameter("afterMessageId", _query_text(after_message_id)))
+            query_params.append(QueryParameter("afterMessageId", _query_text(after_message_id)))
         if size is not None:
-            query.append(QueryParameter("size", _query_text(size)))
+            query_params.append(QueryParameter("size", _query_text(size)))
         return await self._client.with_request_options(request_options)._request_model(
-            "GET", suffix, AgentAsyncTaskSync, None, query
+            "GET", suffix, AgentAsyncTaskSync, None, query_params
         )
 
     async def get_conversation_async_task(
@@ -1064,23 +1338,23 @@ class AsyncMessagesApi:
             契约定义的强类型响应。 / The typed response defined by the contract.
         """
         suffix = f"/conversations/{quote(str(conversation_id), safe='')}/subagents"
-        query: list[QueryParameter] = []
+        query_params: list[QueryParameter] = []
         if current is not None:
-            query.append(QueryParameter("current", _query_text(current)))
+            query_params.append(QueryParameter("current", _query_text(current)))
         if size is not None:
-            query.append(QueryParameter("size", _query_text(size)))
+            query_params.append(QueryParameter("size", _query_text(size)))
         if order_by is not None:
-            query.extend(QueryParameter("orderBy", str(value)) for value in order_by)
+            query_params.extend(QueryParameter("orderBy", str(value)) for value in order_by)
         if order_direction is not None:
-            query.append(QueryParameter("orderDirection", _query_text(order_direction)))
+            query_params.append(QueryParameter("orderDirection", _query_text(order_direction)))
         if order_null_handling is not None:
-            query.append(QueryParameter("orderNullHandling", _query_text(order_null_handling)))
+            query_params.append(QueryParameter("orderNullHandling", _query_text(order_null_handling)))
         if keyword is not None:
-            query.append(QueryParameter("keyword", _query_text(keyword)))
+            query_params.append(QueryParameter("keyword", _query_text(keyword)))
         if status is not None:
-            query.extend(QueryParameter("status", str(value)) for value in status)
+            query_params.extend(QueryParameter("status", str(value)) for value in status)
         return await self._client.with_request_options(request_options)._request_model(
-            "GET", suffix, SubagentTaskPage, None, query
+            "GET", suffix, SubagentTaskPage, None, query_params
         )
 
     async def sync_conversation_subagents(
@@ -1102,13 +1376,13 @@ class AsyncMessagesApi:
             契约定义的强类型响应。 / The typed response defined by the contract.
         """
         suffix = f"/conversations/{quote(str(conversation_id), safe='')}/subagents/sync"
-        query: list[QueryParameter] = []
+        query_params: list[QueryParameter] = []
         if cursor is not None:
-            query.append(QueryParameter("cursor", _query_text(cursor)))
+            query_params.append(QueryParameter("cursor", _query_text(cursor)))
         if size is not None:
-            query.append(QueryParameter("size", _query_text(size)))
+            query_params.append(QueryParameter("size", _query_text(size)))
         return await self._client.with_request_options(request_options)._request_model(
-            "GET", suffix, SubagentTaskSync, None, query
+            "GET", suffix, SubagentTaskSync, None, query_params
         )
 
     async def get_conversation_subagent(
@@ -1201,6 +1475,31 @@ class AsyncMessagesApi:
             "DELETE", suffix, ConversationMessage, None, ()
         )
 
+    async def update_queued_message(
+        self,
+        conversation_id: str,
+        message_id: str,
+        input: AgentQueueActionInput,
+        *,
+        request_options: RequestOptions | None = None,
+    ) -> ConversationMessage:
+        """调整排队消息 / Update a queued message
+
+        Args:
+            conversation_id: 会话 ID；必须属于当前外部用户。 / Conversation ID owned by the current external user.
+            message_id: 用户消息 ID；必须属于指定会话。 / User-message ID owned by the specified conversation.
+            input: 调整排队消息 / Update a queued message 的强类型请求体。 / Typed request body for updateQueuedMessage.
+
+        Returns:
+            契约定义的强类型响应。 / The typed response defined by the contract.
+        """
+        suffix = (
+            f"/conversations/{quote(str(conversation_id), safe='')}/messages/{quote(str(message_id), safe='')}/queue"
+        )
+        return await self._client.with_request_options(request_options)._request_model(
+            "PATCH", suffix, ConversationMessage, input, ()
+        )
+
     async def sync_conversation_messages(
         self,
         conversation_id: str,
@@ -1220,13 +1519,112 @@ class AsyncMessagesApi:
             契约定义的强类型响应。 / The typed response defined by the contract.
         """
         suffix = f"/conversations/{quote(str(conversation_id), safe='')}/messages/sync"
-        query: list[QueryParameter] = []
+        query_params: list[QueryParameter] = []
         if after_message_id is not None:
-            query.append(QueryParameter("afterMessageId", _query_text(after_message_id)))
+            query_params.append(QueryParameter("afterMessageId", _query_text(after_message_id)))
         if size is not None:
-            query.append(QueryParameter("size", _query_text(size)))
+            query_params.append(QueryParameter("size", _query_text(size)))
         return await self._client.with_request_options(request_options)._request_model(
-            "GET", suffix, ConversationMessageSync, None, query
+            "GET", suffix, ConversationMessageSync, None, query_params
+        )
+
+    async def get_collaboration_child_conversation(
+        self,
+        conversation_id: str,
+        child_conversation_id: str,
+        current: int | None = None,
+        size: int | None = 30,
+        order_by: Sequence[str] | None = None,
+        order_direction: Literal["ASC", "DESC"] | None = "ASC",
+        order_null_handling: Literal["NATIVE", "NULLS_FIRST", "NULLS_LAST"] | None = "NATIVE",
+        keyword: str | None = None,
+        *,
+        request_options: RequestOptions | None = None,
+    ) -> CollaborationChildConversation:
+        """读取协作子会话 / Get a collaboration child conversation
+
+        Args:
+            conversation_id: 会话 ID；必须属于当前外部用户。 / Conversation ID owned by the current external user.
+            child_conversation_id: 字段 childConversationId / child conversation id field。
+            current: 从 0 开始的页码。 / Zero-based page index.
+            size: 单页记录数。 / Number of records per page.
+            order_by: 排序字段列表。 / Ordered list of sort fields.
+            order_direction: 排序方向。 / Sort direction.
+            order_null_handling: 空值排序策略。 / Null ordering strategy.
+            keyword: 标题或正文检索关键字。 / Title or content search keyword.
+
+        Returns:
+            契约定义的强类型响应。 / The typed response defined by the contract.
+        """
+        suffix = f"/conversations/{quote(str(conversation_id), safe='')}/collaboration/children/{quote(str(child_conversation_id), safe='')}"
+        query_params: list[QueryParameter] = []
+        if current is not None:
+            query_params.append(QueryParameter("current", _query_text(current)))
+        if size is not None:
+            query_params.append(QueryParameter("size", _query_text(size)))
+        if order_by is not None:
+            query_params.extend(QueryParameter("orderBy", str(value)) for value in order_by)
+        if order_direction is not None:
+            query_params.append(QueryParameter("orderDirection", _query_text(order_direction)))
+        if order_null_handling is not None:
+            query_params.append(QueryParameter("orderNullHandling", _query_text(order_null_handling)))
+        if keyword is not None:
+            query_params.append(QueryParameter("keyword", _query_text(keyword)))
+        return await self._client.with_request_options(request_options)._request_model(
+            "GET", suffix, CollaborationChildConversation, None, query_params
+        )
+
+    async def get_collaboration_child_events_batch(
+        self,
+        conversation_id: str,
+        child_conversation_id: str,
+        input: AiChatEventsBatchInput,
+        *,
+        request_options: RequestOptions | None = None,
+    ) -> AiChatEventsBatch:
+        """批量读取协作子会话事件 / Get collaboration child events in batch
+
+        Args:
+            conversation_id: 会话 ID；必须属于当前外部用户。 / Conversation ID owned by the current external user.
+            child_conversation_id: 字段 childConversationId / child conversation id field。
+            input: 批量读取协作子会话事件 / Get collaboration child events in batch 的强类型请求体。 / Typed request body for getCollaborationChildEventsBatch.
+
+        Returns:
+            契约定义的强类型响应。 / The typed response defined by the contract.
+        """
+        suffix = f"/conversations/{quote(str(conversation_id), safe='')}/collaboration/children/{quote(str(child_conversation_id), safe='')}/events/batch"
+        return await self._client.with_request_options(request_options)._request_model(
+            "POST", suffix, AiChatEventsBatch, input, ()
+        )
+
+    async def sync_collaboration_child_messages(
+        self,
+        conversation_id: str,
+        child_conversation_id: str,
+        after_message_id: str | None = None,
+        size: int | None = 50,
+        *,
+        request_options: RequestOptions | None = None,
+    ) -> ConversationMessageSync:
+        """增量同步协作子会话消息 / Sync collaboration child messages
+
+        Args:
+            conversation_id: 会话 ID；必须属于当前外部用户。 / Conversation ID owned by the current external user.
+            child_conversation_id: 字段 childConversationId / child conversation id field。
+            after_message_id: 通知消息同步游标。 / Notification-message sync cursor.
+            size: 单页记录数。 / Number of records per page.
+
+        Returns:
+            契约定义的强类型响应。 / The typed response defined by the contract.
+        """
+        suffix = f"/conversations/{quote(str(conversation_id), safe='')}/collaboration/children/{quote(str(child_conversation_id), safe='')}/messages/sync"
+        query_params: list[QueryParameter] = []
+        if after_message_id is not None:
+            query_params.append(QueryParameter("afterMessageId", _query_text(after_message_id)))
+        if size is not None:
+            query_params.append(QueryParameter("size", _query_text(size)))
+        return await self._client.with_request_options(request_options)._request_model(
+            "GET", suffix, ConversationMessageSync, None, query_params
         )
 
 
@@ -1253,11 +1651,11 @@ class AsyncEventsApi:
             契约定义的强类型响应。 / The typed response defined by the contract.
         """
         suffix = "/events"
-        query: list[QueryParameter] = []
-        query.append(QueryParameter("conversationId", _query_text(conversation_id)))
-        query.append(QueryParameter("messageId", _query_text(message_id)))
+        query_params: list[QueryParameter] = []
+        query_params.append(QueryParameter("conversationId", _query_text(conversation_id)))
+        query_params.append(QueryParameter("messageId", _query_text(message_id)))
         return await self._client.with_request_options(request_options)._request_model(
-            "GET", suffix, AiChatBriefEventList, None, query
+            "GET", suffix, AiChatBriefEventList, None, query_params
         )
 
     async def get_chat_events_batch(
@@ -1291,7 +1689,7 @@ class AsyncInteractionsApi:
         input: PlanApprovalInput,
         *,
         request_options: RequestOptions | None = None,
-    ) -> OperationResult:
+    ) -> PlanApprovalResult:
         """提交计划审批 / Submit plan approval
 
         Args:
@@ -1302,7 +1700,7 @@ class AsyncInteractionsApi:
         """
         suffix = "/plan/approve"
         return await self._client.with_request_options(request_options)._request_model(
-            "POST", suffix, OperationResult, input, ()
+            "POST", suffix, PlanApprovalResult, input, ()
         )
 
     async def get_plan_status(
@@ -1343,11 +1741,11 @@ class AsyncInteractionsApi:
             契约定义的强类型响应。 / The typed response defined by the contract.
         """
         suffix = f"/user-input/{quote(str(question_id), safe='')}/status"
-        query: list[QueryParameter] = []
-        query.append(QueryParameter("conversationId", _query_text(conversation_id)))
-        query.append(QueryParameter("messageId", _query_text(message_id)))
+        query_params: list[QueryParameter] = []
+        query_params.append(QueryParameter("conversationId", _query_text(conversation_id)))
+        query_params.append(QueryParameter("messageId", _query_text(message_id)))
         return await self._client.with_request_options(request_options)._request_model(
-            "GET", suffix, UserInputStatus, None, query
+            "GET", suffix, UserInputStatus, None, query_params
         )
 
     async def answer_user_input(
@@ -1469,10 +1867,10 @@ class AsyncFilesApi:
             契约定义的强类型响应。 / The typed response defined by the contract.
         """
         suffix = "/files/meta/contentMd5"
-        query: list[QueryParameter] = []
-        query.append(QueryParameter("contentMd5", _query_text(content_md5)))
+        query_params: list[QueryParameter] = []
+        query_params.append(QueryParameter("contentMd5", _query_text(content_md5)))
         return await self._client.with_request_options(request_options)._request_model(
-            "GET", suffix, FileExists, None, query
+            "GET", suffix, FileExists, None, query_params
         )
 
     async def get_conversation_file_preview(
@@ -1602,23 +2000,23 @@ class AsyncWorkspaceApi:
             契约定义的强类型响应。 / The typed response defined by the contract.
         """
         suffix = f"/conversations/{quote(str(conversation_id), safe='')}/workspace/files"
-        query: list[QueryParameter] = []
+        query_params: list[QueryParameter] = []
         if current is not None:
-            query.append(QueryParameter("current", _query_text(current)))
+            query_params.append(QueryParameter("current", _query_text(current)))
         if size is not None:
-            query.append(QueryParameter("size", _query_text(size)))
+            query_params.append(QueryParameter("size", _query_text(size)))
         if order_by is not None:
-            query.extend(QueryParameter("orderBy", str(value)) for value in order_by)
+            query_params.extend(QueryParameter("orderBy", str(value)) for value in order_by)
         if order_direction is not None:
-            query.append(QueryParameter("orderDirection", _query_text(order_direction)))
+            query_params.append(QueryParameter("orderDirection", _query_text(order_direction)))
         if order_null_handling is not None:
-            query.append(QueryParameter("orderNullHandling", _query_text(order_null_handling)))
+            query_params.append(QueryParameter("orderNullHandling", _query_text(order_null_handling)))
         if keyword is not None:
-            query.append(QueryParameter("keyword", _query_text(keyword)))
+            query_params.append(QueryParameter("keyword", _query_text(keyword)))
         if prefix is not None:
-            query.append(QueryParameter("prefix", _query_text(prefix)))
+            query_params.append(QueryParameter("prefix", _query_text(prefix)))
         return await self._client.with_request_options(request_options)._request_model(
-            "GET", suffix, WorkspaceArtifactList, None, query
+            "GET", suffix, WorkspaceArtifactList, None, query_params
         )
 
     async def get_workspace_file_preview(
@@ -1638,10 +2036,61 @@ class AsyncWorkspaceApi:
             契约定义的强类型响应。 / The typed response defined by the contract.
         """
         suffix = f"/conversations/{quote(str(conversation_id), safe='')}/workspace/files/preview"
-        query: list[QueryParameter] = []
-        query.append(QueryParameter("path", _query_text(path)))
+        query_params: list[QueryParameter] = []
+        query_params.append(QueryParameter("path", _query_text(path)))
         return await self._client.with_request_options(request_options)._request_model(
-            "GET", suffix, PreSignedReadUrl, None, query
+            "GET", suffix, PreSignedReadUrl, None, query_params
+        )
+
+    async def list_workspace_file_versions(
+        self,
+        conversation_id: str,
+        path: str,
+        current: int | None = None,
+        size: int | None = 30,
+        order_by: Sequence[str] | None = None,
+        order_direction: Literal["ASC", "DESC"] | None = "ASC",
+        order_null_handling: Literal["NATIVE", "NULLS_FIRST", "NULLS_LAST"] | None = "NATIVE",
+        keyword: str | None = None,
+        include_deleted: bool | None = True,
+        *,
+        request_options: RequestOptions | None = None,
+    ) -> WorkspaceFileVersionPage:
+        """查询工作区文件版本 / List workspace file versions
+
+        Args:
+            conversation_id: 会话 ID；必须属于当前外部用户。 / Conversation ID owned by the current external user.
+            current: 从 0 开始的页码。 / Zero-based page index.
+            size: 单页记录数。 / Number of records per page.
+            order_by: 排序字段列表。 / Ordered list of sort fields.
+            order_direction: 排序方向。 / Sort direction.
+            order_null_handling: 空值排序策略。 / Null ordering strategy.
+            keyword: 标题或正文检索关键字。 / Title or content search keyword.
+            path: 工作区相对文件路径。 / Workspace-relative file path.
+            include_deleted: 字段 includeDeleted / include deleted field。
+
+        Returns:
+            契约定义的强类型响应。 / The typed response defined by the contract.
+        """
+        suffix = f"/conversations/{quote(str(conversation_id), safe='')}/workspace/files/versions"
+        query_params: list[QueryParameter] = []
+        if current is not None:
+            query_params.append(QueryParameter("current", _query_text(current)))
+        if size is not None:
+            query_params.append(QueryParameter("size", _query_text(size)))
+        if order_by is not None:
+            query_params.extend(QueryParameter("orderBy", str(value)) for value in order_by)
+        if order_direction is not None:
+            query_params.append(QueryParameter("orderDirection", _query_text(order_direction)))
+        if order_null_handling is not None:
+            query_params.append(QueryParameter("orderNullHandling", _query_text(order_null_handling)))
+        if keyword is not None:
+            query_params.append(QueryParameter("keyword", _query_text(keyword)))
+        query_params.append(QueryParameter("path", _query_text(path)))
+        if include_deleted is not None:
+            query_params.append(QueryParameter("includeDeleted", _query_text(include_deleted)))
+        return await self._client.with_request_options(request_options)._request_model(
+            "GET", suffix, WorkspaceFileVersionPage, None, query_params
         )
 
 

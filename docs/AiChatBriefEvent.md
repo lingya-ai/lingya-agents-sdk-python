@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **query** | **str** | 用户问题 / user query。 |
 **attachments** | [**List[MediaAttachment]**](MediaAttachment.md) | 字段 attachments / attachments field。 | [optional]
 **execution_type** | **str** | 字段 executionType / execution type field。 | [optional]
+**created_time** | **datetime** | 创建时间 / creation time。 | [optional]
 **level** | **str** | 字段 level / level field。 |
 **warning** | **str** | 字段 warning / warning field。 |
 **message** | **str** | 消息正文 / message text。 |
@@ -30,12 +31,15 @@ Name | Type | Description | Notes
 **server_now** | **datetime** | 字段 serverNow / server now field。 |
 **timeout_seconds** | **int** | 字段 timeoutSeconds / timeout seconds field。 |
 **question_details** | **str** | 字段 questionDetails / question details field。 | [optional]
+**steer_message_id** | **str** | 字段 steerMessageId / steer message id field。 |
+**reference_conversations** | [**List[ConversationReference]**](ConversationReference.md) | 字段 referenceConversations / reference conversations field。 | [optional]
 **execution_time_millis** | **int** | 字段 executionTimeMillis / execution time millis field。 |
 **total_usage** | [**Usage**](Usage.md) | 字段 totalUsage / total usage field。 |
 **message_context_usage_ratio** | **float** | 字段 messageContextUsageRatio / message context usage ratio field。 | [optional]
 **context_window_usage** | [**ConversationContextUsage**](ConversationContextUsage.md) | 字段 contextWindowUsage / context window usage field。 | [optional]
 **artifacts** | [**List[ArtifactInfo]**](ArtifactInfo.md) | 字段 artifacts / artifacts field。 |
 **non_file_artifacts** | [**List[WorkspaceNonFileArtifact]**](WorkspaceNonFileArtifact.md) | 字段 nonFileArtifacts / non file artifacts field。 |
+**conflict_paths** | **List[str]** | 字段 conflictPaths / conflict paths field。 | [optional]
 **raw_json** | **str** | 未识别对象的原始 JSON / raw JSON for an unrecognized object。 |
 
 ## Example

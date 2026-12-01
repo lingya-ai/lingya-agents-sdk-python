@@ -10,8 +10,10 @@ Name | Type | Description | Notes
 **relative_path** | **str** | 字段 relativePath / relative path field。 |
 **size** | **int** | 大小（字节）或分页容量 / byte size or page size。 |
 **file_name** | **str** | 文件名 / file name。 |
-**mime_type** | **str** | MIME 类型 / MIME type。 |
+**mime_type** | **str** | 字段 contentMd5 / content md5 field。 |
 **last_update_time** | **datetime** | 最后更新时间 / last update time。 |
+**content_md5** | **str** | 字段 contentMd5 / content md5 field。 | [optional]
+**content_sha256** | **str** | 字段 contentMd5 / content md5 field。 | [optional]
 
 ## Example
 

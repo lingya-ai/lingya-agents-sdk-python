@@ -25,8 +25,8 @@ def test_every_contract_operation_has_one_bound_method() -> None:
         assert "channel_id" not in inspect.signature(method).parameters
         methods.add((class_name, method_name))
 
-    assert len(manifest) == 64
-    assert len(methods) == 64
+    assert len(manifest) >= 79
+    assert len(methods) == len(manifest)
 
 
 def test_root_channel_is_encoded_and_injected_once() -> None:

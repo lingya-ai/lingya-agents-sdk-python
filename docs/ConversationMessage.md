@@ -20,6 +20,9 @@ Name | Type | Description | Notes
 **last_update_time** | **datetime** | 最后更新时间 / last update time。 |
 **execution_type** | **str** | 字段 executionType / execution type field。 |
 **parent_message_id** | **str** | 字段 parentMessageId / parent message id field。 | [optional]
+**execution_started_time** | **datetime** | 字段 executionStartedTime / execution started time field。 | [optional]
+**terminal_time** | **datetime** | 字段 terminalTime / terminal time field。 | [optional]
+**placement** | **str** | 字段 placement / placement field。 | [optional]
 
 ## Example
 

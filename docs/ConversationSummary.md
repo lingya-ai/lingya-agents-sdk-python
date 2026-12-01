@@ -19,7 +19,7 @@ Name | Type | Description | Notes
 **created_time** | **datetime** | 创建时间 / creation time。 |
 **last_update_time** | **datetime** | 最后更新时间 / last update time。 |
 **group_id** | **int** | 字段 groupId / group id field。 | [optional]
-**group_name** | **str** | 字段 groupName / group name field。 | [optional]
+**group_name** | **str** | 字段 contentMd5 / content md5 field。 | [optional]
 
 ## Example
 

@@ -13,6 +13,8 @@ Name | Type | Description | Notes
 **context_window_usage** | [**ConversationContextUsage**](ConversationContextUsage.md) | 字段 contextWindowUsage / context window usage field。 | [optional]
 **artifacts** | [**List[ArtifactInfo]**](ArtifactInfo.md) | 字段 artifacts / artifacts field。 |
 **non_file_artifacts** | [**List[WorkspaceNonFileArtifact]**](WorkspaceNonFileArtifact.md) | 字段 nonFileArtifacts / non file artifacts field。 |
+**conflict_paths** | **List[str]** | 字段 conflictPaths / conflict paths field。 | [optional]
+**created_time** | **datetime** | 创建时间 / creation time。 | [optional]
 
 ## Example
 

@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **content_md5** | **str** | 字段 contentMd5 / content md5 field。 |
 **file_id** | **int** | 文件 ID / file ID。 | [optional]
 **size_bytes** | **int** | 实际文件大小（字节） / actual file size in bytes。 | [optional]
+**metadata** | **Dict[str, object]** | 字段 metadata / metadata field。 | [optional]
 
 ## Example
 

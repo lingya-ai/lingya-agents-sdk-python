@@ -25,6 +25,7 @@ Name | Type | Description | Notes
 **completed_time** | **datetime** | 字段 completedTime / completed time field。 | [optional]
 **last_update_time** | **datetime** | 最后更新时间 / last update time。 |
 **cancellable** | **bool** | 字段 cancellable / cancellable field。 |
+**kind** | **str** | 字段 kind / kind field。 | [optional]
 
 ## Example
 

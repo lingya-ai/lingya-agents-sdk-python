@@ -388,8 +388,9 @@ def test_all_real_endpoints() -> None:
                 )
             finally:
                 coverage.write_report()
-        assert len(coverage.seen) == 64
-        assert sorted(coverage.seen) == sorted(published_endpoints())
+        published = published_endpoints()
+        assert len(coverage.seen) == len(published)
+        assert sorted(coverage.seen) == sorted(published)
 
 
 class Coverage:
