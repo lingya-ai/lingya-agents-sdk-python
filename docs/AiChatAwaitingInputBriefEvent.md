@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 **question** | **str** | 字段 question / question field。 |
 **options** | [**List[AskUserQuestionOption]**](AskUserQuestionOption.md) | 字段 options / options field。 |
 **multiple** | **bool** | 字段 multiple / multiple field。 |
-**server_now** | **datetime** | 字段 serverNow / server now field。 |
+**server_now** | **datetime** | 字段 serverNow / server now field。 | [optional]
 **timeout_seconds** | **int** | 字段 timeoutSeconds / timeout seconds field。 |
 **question_details** | **str** | 字段 questionDetails / question details field。 | [optional]
 

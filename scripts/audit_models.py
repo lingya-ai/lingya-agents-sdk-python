@@ -27,6 +27,12 @@ def main() -> None:
                     or (node.name == "GeneratePreSignedUrlInput" and member.target.id in {"metadata", "additional_properties"})
                     # Object-storage form fields are a string-to-string map by protocol design.
                     or (node.name == "GeneratePreSignedUrlOutput" and member.target.id == "form_fields")
+                    # Client-side tools carry caller-defined JSON Schema, arguments, state, and output maps.
+                    or (node.name == "ClientToolDefinitionInput" and member.target.id in {"input_schema", "additional_properties"})
+                    or (node.name == "ClientContextInput" and member.target.id in {"state", "additional_properties"})
+                    or (node.name == "AiChatAwaitingClientActionBriefEvent" and member.target.id in {"arguments", "additional_properties"})
+                    or (node.name == "ClientToolCallStatusOutput" and member.target.id in {"arguments", "additional_properties"})
+                    or (node.name == "ClientToolResultInput" and member.target.id in {"output", "additional_properties"})
                     or _is_class_var(member.annotation)
                 ):
                     continue

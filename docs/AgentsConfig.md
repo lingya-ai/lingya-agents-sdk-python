@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **conversation_schedule** | [**ConversationScheduleConfig**](ConversationScheduleConfig.md) | 字段 conversationSchedule / conversation schedule field。 | [optional]
 **speech** | [**AgentsSpeechConfig**](AgentsSpeechConfig.md) | 字段 speech / speech field。 | [optional]
 **asr_config_id** | **int** | 字段 asrConfigId / asr config id field。 | [optional]
+**image_toolset_capabilities** | [**ImageToolsetFrontendCapabilities**](ImageToolsetFrontendCapabilities.md) | 字段 imageToolsetCapabilities / image toolset capabilities field。 | [optional]
 **goal** | [**AgentGoalConfig**](AgentGoalConfig.md) | 字段 goal / goal field。 | [optional]
 
 ## Example

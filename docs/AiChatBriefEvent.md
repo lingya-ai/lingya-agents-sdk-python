@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **type** | **str** | 类型判别值 / type discriminator。 |
 **query** | **str** | 用户问题 / user query。 |
 **attachments** | [**List[MediaAttachment]**](MediaAttachment.md) | 字段 attachments / attachments field。 | [optional]
+**image_edit_intents** | [**List[ImageEditIntent]**](ImageEditIntent.md) | 字段 imageEditIntents / image edit intents field。 | [optional]
 **execution_type** | **str** | 字段 executionType / execution type field。 | [optional]
 **created_time** | **datetime** | 创建时间 / creation time。 | [optional]
 **level** | **str** | 字段 level / level field。 |
@@ -28,9 +29,11 @@ Name | Type | Description | Notes
 **question** | **str** | 字段 question / question field。 |
 **options** | [**List[AskUserQuestionOption]**](AskUserQuestionOption.md) | 字段 options / options field。 |
 **multiple** | **bool** | 字段 multiple / multiple field。 |
-**server_now** | **datetime** | 字段 serverNow / server now field。 |
+**server_now** | **datetime** | 字段 serverNow / server now field。 | [optional]
 **timeout_seconds** | **int** | 字段 timeoutSeconds / timeout seconds field。 |
 **question_details** | **str** | 字段 questionDetails / question details field。 | [optional]
+**call_id** | **str** | 字段 callId / call id field。 |
+**arguments** | **Dict[str, object]** | 模型传入客户端工具的结构化参数对象。 / Structured JSON arguments passed by the model to the client tool. |
 **steer_message_id** | **str** | 字段 steerMessageId / steer message id field。 |
 **reference_conversations** | [**List[ConversationReference]**](ConversationReference.md) | 字段 referenceConversations / reference conversations field。 | [optional]
 **execution_time_millis** | **int** | 字段 executionTimeMillis / execution time millis field。 |

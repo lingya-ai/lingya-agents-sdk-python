@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **last_chat_model_spec** | [**ChatModelSpec**](ChatModelSpec.md) | 字段 lastChatModelSpec / last chat model spec field。 |
 **plan_mode** | **bool** | 字段 planMode / plan mode field。 | [default to False]
+**image_toolset_capabilities** | [**ImageToolsetFrontendCapabilities**](ImageToolsetFrontendCapabilities.md) | 字段 imageToolsetCapabilities / image toolset capabilities field。 | [optional]
 
 ## Example
 

@@ -33,6 +33,9 @@ from lingya_agents_sdk.models.chat_stream_probe_event import ChatStreamProbeEven
 from lingya_agents_sdk.models.chat_stream_probe_input import ChatStreamProbeInput
 from lingya_agents_sdk.models.citation_metadata import CitationMetadata
 from lingya_agents_sdk.models.citation_metadata_list import CitationMetadataList
+from lingya_agents_sdk.models.client_tool_call_status_output import ClientToolCallStatusOutput
+from lingya_agents_sdk.models.client_tool_result_input import ClientToolResultInput
+from lingya_agents_sdk.models.client_tool_result_output import ClientToolResultOutput
 from lingya_agents_sdk.models.collaboration_child_conversation import CollaborationChildConversation
 from lingya_agents_sdk.models.confirm_upload_input import ConfirmUploadInput
 from lingya_agents_sdk.models.conversation_activity_batch_input import ConversationActivityBatchInput
@@ -1786,6 +1789,51 @@ class AsyncInteractionsApi:
         suffix = f"/conversations/{quote(str(conversation_id), safe='')}/messages/{quote(str(message_id), safe='')}/plan/status"
         return await self._client.with_request_options(request_options)._request_model(
             "GET", suffix, PlanStatus, None, ()
+        )
+
+    async def get_client_tool_status(
+        self,
+        call_id: str,
+        conversation_id: str,
+        message_id: str,
+        *,
+        request_options: RequestOptions | None = None,
+    ) -> ClientToolCallStatusOutput:
+        """查询客户端工具挂起状态 / Get client-tool call status
+
+        Args:
+            call_id: 等待执行的客户端工具调用 ID。 / Pending client-tool call ID.
+            conversation_id: 会话 ID；必须属于当前外部用户。 / Conversation ID owned by the current external user.
+            message_id: 用户消息 ID；必须属于指定会话。 / User-message ID owned by the specified conversation.
+
+        Returns:
+            契约定义的强类型响应。 / The typed response defined by the contract.
+        """
+        suffix = f"/client-tool/{quote(str(call_id), safe='')}/status"
+        query_params: list[QueryParameter] = []
+        query_params.append(QueryParameter("conversationId", _query_text(conversation_id)))
+        query_params.append(QueryParameter("messageId", _query_text(message_id)))
+        return await self._client.with_request_options(request_options)._request_model(
+            "GET", suffix, ClientToolCallStatusOutput, None, query_params
+        )
+
+    async def submit_client_tool_result(
+        self,
+        input: ClientToolResultInput,
+        *,
+        request_options: RequestOptions | None = None,
+    ) -> ClientToolResultOutput:
+        """提交客户端工具执行结果 / Submit client-tool execution result
+
+        Args:
+            input: 提交客户端工具执行结果 / Submit client-tool execution result 的强类型请求体。 / Typed request body for submitClientToolResult.
+
+        Returns:
+            契约定义的强类型响应。 / The typed response defined by the contract.
+        """
+        suffix = "/client-tool/result"
+        return await self._client.with_request_options(request_options)._request_model(
+            "POST", suffix, ClientToolResultOutput, input, ()
         )
 
 

@@ -9,6 +9,8 @@ Name | Type | Description | Notes
 **preview_file_id** | **int** | 字段 previewFileId / preview file id field。 |
 **server_now** | **datetime** | 字段 serverNow / server now field。 |
 **approval_timeout_at** | **datetime** | 字段 approvalTimeoutAt / approval timeout at field。 |
+**approved** | **bool** | 字段 approved / approved field。 | [optional]
+**feedback** | **str** | 字段 feedback / feedback field。 | [optional]
 
 ## Example
 

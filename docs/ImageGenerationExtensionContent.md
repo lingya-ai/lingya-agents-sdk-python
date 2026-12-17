@@ -7,6 +7,9 @@ ImageGenerationExtensionContent 的公开协议结构。 / Public contract for i
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **file_id** | **int** | 文件 ID / file ID。 |
+**file_ids** | **List[int]** | 字段 fileIds / file ids field。 | [optional]
+**items** | [**List[GeneratedImageItemInfo]**](GeneratedImageItemInfo.md) | 字段 items / items field。 | [optional]
+**capabilities** | [**ImageToolsetFrontendCapabilities**](ImageToolsetFrontendCapabilities.md) | 字段 capabilities / capabilities field。 | [optional]
 
 ## Example
 

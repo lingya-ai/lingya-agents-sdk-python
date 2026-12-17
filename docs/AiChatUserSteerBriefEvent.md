@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **query** | **str** | 用户问题 / user query。 |
 **attachments** | [**List[MediaAttachment]**](MediaAttachment.md) | 字段 attachments / attachments field。 | [optional]
 **reference_conversations** | [**List[ConversationReference]**](ConversationReference.md) | 字段 referenceConversations / reference conversations field。 | [optional]
+**image_edit_intents** | [**List[ImageEditIntent]**](ImageEditIntent.md) | 字段 imageEditIntents / image edit intents field。 | [optional]
 **execution_type** | **str** | 字段 executionType / execution type field。 | [optional]
 **created_time** | **datetime** | 创建时间 / creation time。 | [optional]
 
