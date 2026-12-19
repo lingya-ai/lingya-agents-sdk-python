@@ -15,6 +15,7 @@ Name | Type | Description | Notes
 **support_image** | **bool** | 字段 supportImage / support image field。 |
 **support_video** | **bool** | 字段 supportVideo / support video field。 |
 **thinking_mode** | **bool** | 字段 thinkingMode / thinking mode field。 |
+**thinking_config** | [**ThinkingCapabilityConfig**](ThinkingCapabilityConfig.md) | 字段 thinkingConfig / thinking config field。 | [optional]
 
 ## Example
 

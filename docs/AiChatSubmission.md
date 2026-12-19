@@ -10,6 +10,8 @@ Name | Type | Description | Notes
 **message_id** | **str** | 消息 ID / message ID。 |
 **disposition** | **str** | 字段 disposition / disposition field。 Dispatch disposition. Unknown future values must be preserved. |
 **status** | **str** | 当前状态 / current status。 Persisted message status. Unknown future values must be preserved. |
+**placement** | **str** | 字段 placement / placement field。 | [optional]
+**parent_message_id** | **str** | 字段 contentMd5 / content md5 field。 | [optional]
 
 ## Example
 

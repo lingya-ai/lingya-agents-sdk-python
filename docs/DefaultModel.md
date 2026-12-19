@@ -8,6 +8,8 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **key_group_id** | **int** | 字段 keyGroupId / key group id field。 |
 **model** | **str** | 字段 model / model field。 |
+**thinking** | **bool** | 字段 thinking / thinking field。 | [optional]
+**thinking_level** | [**ThinkingLevel**](ThinkingLevel.md) | 字段 thinkingLevel / thinking level field。 | [optional]
 
 ## Example
 

@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **key_group_id** | **int** | 字段 keyGroupId / key group id field。 |
 **model** | **str** | 字段 model / model field。 |
 **thinking** | **bool** | 字段 thinking / thinking field。 | [optional]
+**thinking_level** | [**ThinkingLevel**](ThinkingLevel.md) | 字段 thinkingLevel / thinking level field。 | [optional]
 **stop_sequences** | **List[str]** | 字段 stopSequences / stop sequences field。 | [optional]
 **temperature** | **float** | 字段 temperature / temperature field。 | [optional]
 **max_tokens** | **int** | 字段 maxTokens / max tokens field。 | [optional]

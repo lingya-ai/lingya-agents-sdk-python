@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **execution_type** | **str** | 字段 executionType / execution type field。 |
 **type** | **str** | 类型判别值 / type discriminator。 |
 **reference_conversations** | [**List[ConversationReference]**](ConversationReference.md) | 字段 referenceConversations / reference conversations field。 | [optional]
+**image_edit_intents** | [**List[ImageEditIntent]**](ImageEditIntent.md) | 字段 imageEditIntents / image edit intents field。 | [optional]
 **metadata** | **Dict[str, object]** | 消息来源定义的动态 JSON 元数据。 / Dynamic JSON metadata defined by the message source. |
 
 ## Example

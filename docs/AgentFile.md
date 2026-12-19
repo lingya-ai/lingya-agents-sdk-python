@@ -8,8 +8,8 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **int** | 字段 id / id field。 |
 **file_name** | **str** | 文件名 / file name。 |
-**content_md5** | **str** | 字段 contentMd5 / content md5 field。 |
-**size** | **int** | 大小（字节）或分页容量 / byte size or page size。 |
+**content_md5** | **str** | 字段 contentMd5 / content md5 field。 | [optional]
+**size** | **int** | 大小（字节）或分页容量 / byte size or page size。 | [optional]
 **created_time** | **datetime** | 创建时间 / creation time。 |
 **last_update_time** | **datetime** | 最后更新时间 / last update time。 |
 

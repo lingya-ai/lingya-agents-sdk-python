@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **reference_id** | **int** | 字段 referenceId / reference id field。 |
 **title** | **str** | 标题 / title。 | [optional]
 **description** | **str** | 可读说明 / human-readable description。 | [optional]
+**source_deleted** | **bool** | 来源知识库是否已软删除。 / Whether the source knowledge item has been soft-deleted. |
 
 ## Example
 

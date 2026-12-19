@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **pending** | **bool** | 字段 pending / pending field。 |
 **question** | **str** | 字段 question / question field。 | [optional]
 **question_details** | **str** | 字段 questionDetails / question details field。 | [optional]
-**options** | **List[str]** | 字段 options / options field。 | [optional]
+**options** | [**List[AskUserQuestionOption]**](AskUserQuestionOption.md) | 字段 options / options field。 | [optional]
 **multiple** | **bool** | 字段 multiple / multiple field。 | [optional]
 
 ## Example
