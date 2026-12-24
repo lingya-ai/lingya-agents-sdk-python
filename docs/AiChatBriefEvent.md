@@ -43,6 +43,9 @@ Name | Type | Description | Notes
 **artifacts** | [**List[ArtifactInfo]**](ArtifactInfo.md) | 字段 artifacts / artifacts field。 |
 **non_file_artifacts** | [**List[WorkspaceNonFileArtifact]**](WorkspaceNonFileArtifact.md) | 字段 nonFileArtifacts / non file artifacts field。 |
 **conflict_paths** | **List[str]** | 字段 conflictPaths / conflict paths field。 | [optional]
+**knowledge_citations** | [**List[KnowledgeEndCitationItem]**](KnowledgeEndCitationItem.md) | 回合终态权威知识引用白名单 / authoritative knowledge citation whitelist emitted at turn end。 | [optional]
+**citation_validation_status** | **str** | 知识引用白名单校验状态（PASSED / NORMALIZED / SANITIZED）；未触发时为 null。 / Knowledge citation whitelist validation status (PASSED / NORMALIZED / SANITIZED); null when not triggered. | [optional]
+**invalid_citation_count** | **int** | 本轮检出的非法或幻觉引用数量；未触发时为 null。 / Number of invalid or hallucinated citations detected in this turn; null when not triggered. | [optional]
 **raw_json** | **str** | 未识别对象的原始 JSON / raw JSON for an unrecognized object。 |
 
 ## Example

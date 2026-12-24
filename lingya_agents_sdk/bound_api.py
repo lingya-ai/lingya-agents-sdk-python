@@ -1139,6 +1139,7 @@ class MessagesApi:
         order_direction: Literal["ASC", "DESC"] | None = "ASC",
         order_null_handling: Literal["NATIVE", "NULLS_FIRST", "NULLS_LAST"] | None = "NATIVE",
         keyword: str | None = None,
+        hide_inlined_steering: bool | None = False,
         *,
         request_options: RequestOptions | None = None,
     ) -> ConversationMessagePage:
@@ -1152,6 +1153,7 @@ class MessagesApi:
             order_direction: 排序方向。 / Sort direction.
             order_null_handling: 空值排序策略。 / Null ordering strategy.
             keyword: 标题或正文检索关键字。 / Title or content search keyword.
+            hide_inlined_steering: 是否隐藏已由插队事件内联承载的插队消息；默认 false。 / Whether to hide steering messages already inlined into parent turn events; defaults to false.
 
         Returns:
             契约定义的强类型响应。 / The typed response defined by the contract.
@@ -1170,6 +1172,8 @@ class MessagesApi:
             query_params.append(QueryParameter("orderNullHandling", _query_text(order_null_handling)))
         if keyword is not None:
             query_params.append(QueryParameter("keyword", _query_text(keyword)))
+        if hide_inlined_steering is not None:
+            query_params.append(QueryParameter("hideInlinedSteering", _query_text(hide_inlined_steering)))
         return self._client.with_request_options(request_options)._request_model(
             "GET", suffix, ConversationMessagePage, None, query_params
         )
@@ -1519,6 +1523,7 @@ class MessagesApi:
         order_direction: Literal["ASC", "DESC"] | None = "ASC",
         order_null_handling: Literal["NATIVE", "NULLS_FIRST", "NULLS_LAST"] | None = "NATIVE",
         keyword: str | None = None,
+        hide_inlined_steering: bool | None = False,
         *,
         request_options: RequestOptions | None = None,
     ) -> CollaborationChildConversation:
@@ -1533,6 +1538,7 @@ class MessagesApi:
             order_direction: 排序方向。 / Sort direction.
             order_null_handling: 空值排序策略。 / Null ordering strategy.
             keyword: 标题或正文检索关键字。 / Title or content search keyword.
+            hide_inlined_steering: 是否隐藏已由插队事件内联承载的插队消息；默认 false。 / Whether to hide steering messages already inlined into parent turn events; defaults to false.
 
         Returns:
             契约定义的强类型响应。 / The typed response defined by the contract.
@@ -1551,6 +1557,8 @@ class MessagesApi:
             query_params.append(QueryParameter("orderNullHandling", _query_text(order_null_handling)))
         if keyword is not None:
             query_params.append(QueryParameter("keyword", _query_text(keyword)))
+        if hide_inlined_steering is not None:
+            query_params.append(QueryParameter("hideInlinedSteering", _query_text(hide_inlined_steering)))
         return self._client.with_request_options(request_options)._request_model(
             "GET", suffix, CollaborationChildConversation, None, query_params
         )

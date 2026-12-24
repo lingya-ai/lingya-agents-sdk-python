@@ -8,9 +8,6 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **type** | **str** | 类型判别值 / type discriminator。 |
 **chunk_id** | **int** | 字段 chunkId / chunk id field。 |
-**from_subchunk** | **bool** | 字段 fromSubchunk / from subchunk field。 |
-**main_chunk_score** | **float** | 字段 mainChunkScore / main chunk score field。 | [optional]
-**matched_subchunks** | [**List[SubchunkMatch]**](SubchunkMatch.md) | 字段 matchedSubchunks / matched subchunks field。 |
 **score** | **float** | 字段 score / score field。 |
 **source** | **str** | 字段 source / source field。 |
 **reference_id** | **int** | 字段 referenceId / reference id field。 | [optional]
